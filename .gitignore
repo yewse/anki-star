@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+.env
+config.yaml
+*.local.yaml
+dist/
+build/
+*.egg-info/
+runs/
+audit_logs/
+*.apkg
+*.log
+/artifacts/

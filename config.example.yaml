@@ -1,0 +1,45 @@
+source:
+  full_document_input_limit: 780000
+  volume_input_limit: 560000
+  analysis_chunk_input_limit: 6000
+  output_reserve_tokens: 200000
+  supported_formats: [pdf, md, markdown, txt, html, htm, epub]
+
+model:
+  base_url: https://api.deepseek.com
+  api_key_env: DEEPSEEK_API_KEY
+  flash_model: deepseek-v4-flash
+  pro_model: deepseek-v4-pro
+  scan_temperature: 0.1
+  atomization_temperature: 0.1
+  generation_temperature: 0.2
+  verification_temperature: 0.0
+  max_retries: 3
+  max_concurrency: 3
+  thinking_mode: disabled
+
+atomization:
+  apt_min_pass: 4
+  min_atom_length: 8
+  max_atom_length: 60
+  max_atoms_per_chunk: 24
+  max_refinement_rounds: 4
+
+card_generation:
+  max_front_length: 25
+  max_back_core_length: 100
+  pro_types: [因果关系, 条件适用, 误解纠正, 边界条件, 决策规则, 调试知识]
+  pro_batch_size: 12
+  flash_batch_size: 16
+
+quality:
+  tier_a_threshold: 0.85
+  tier_b_threshold: 0.70
+  tier_c_threshold: 0.55
+  groundedness_min: 0.90
+  min_coverage_rate: 0.85
+  min_weighted_coverage: 0.90
+
+output:
+  runs_dir: ./runs
+  deck_name: Knowledge Atoms
